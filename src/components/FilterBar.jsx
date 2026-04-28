@@ -9,7 +9,7 @@ function FilterBar({ region, setRegion, sort, setSort }) {
         <option value="Europe">Europe</option>
         <option value="Oceania">Oceania</option>
       </select>
-
+ 
       <select value={sort} onChange={(e) => setSort(e.target.value)}>
         <option value="">Sort By</option>
         <option value="name">Name (A–Z)</option>

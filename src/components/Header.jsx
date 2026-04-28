@@ -15,7 +15,7 @@ function Header() {
         <Link to="/favourites">Favourites</Link>
 
         {/* Theme Toggle Button */}
-        <button onClick={toggleTheme} style={{ marginLeft: "20px" }}>
+        <button onClick={toggleTheme} style={{ marginLeft: "20px" }} aria-label="Toggle theme">
           {theme === "light" ? "Dark Mode" : "Light Mode"}
         </button>
       </div>

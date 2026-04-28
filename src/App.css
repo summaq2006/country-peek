@@ -241,3 +241,25 @@ nav a:hover {
   height: 120px;
   object-fit: cover;
 }
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  input {
+    width: 90%;
+  }
+}

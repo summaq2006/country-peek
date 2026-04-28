@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import CountryCard from "../components/CountryCard";
 import FilterBar from "../components/FilterBar";
 
+
 function Home() {
   const [search, setSearch] = useState("");
   const [countries, setCountries] = useState([]);
@@ -11,7 +12,7 @@ function Home() {
   const [sort, setSort] = useState("");
 
   useEffect(() => {
-    if (!search) {
+    if (!search.trim()) {
       setCountries([]);
       return;
     }
@@ -59,6 +60,7 @@ function Home() {
       <input
         type="text"
         placeholder="Search countries..."
+        aria-label="Search countries"
         value={search}
         onChange={(e) => setSearch(e.target.value)}
       />
@@ -72,6 +74,10 @@ function Home() {
 
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
+
+      {!loading && !error && filteredCountries.length === 0 && (
+        <p>No countries found.</p>
+      )}
 
       <div className="grid">
         {filteredCountries.map((country) => (

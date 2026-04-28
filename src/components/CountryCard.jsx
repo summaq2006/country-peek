@@ -23,7 +23,10 @@ function CountryCard({ country }) {
       className="card"
       onClick={() => navigate(`/country/${country.cca3}`)}
     >
-      <img src={country.flags?.png} alt={country.name?.common} />
+      <img
+        src={country.flags?.png}
+        alt={`Flag of ${country.name?.common}`}
+      />
 
       <h3>{country.name?.common}</h3>
 
