@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import CountryCard from "../components/CountryCard";
+import FilterBar from "../components/FilterBar";
 
 function Home() {
   const [search, setSearch] = useState("");
   const [countries, setCountries] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [region, setRegion] = useState("");
+  const [sort, setSort] = useState("");
 
   useEffect(() => {
     if (!search) {
@@ -37,6 +40,18 @@ function Home() {
     return () => clearTimeout(timer); // cleanup
   }, [search]);
 
+    const filteredCountries = countries
+    .filter((c) => !region || c.region === region)
+    .sort((a, b) => {
+      if (sort === "name") {
+        return a.name.common.localeCompare(b.name.common);
+      }
+      if (sort === "population") {
+        return b.population - a.population;
+      }
+      return 0;
+    });
+
   return (
     <div className="home-container">
       <h1>Home</h1>
@@ -48,11 +63,18 @@ function Home() {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      <FilterBar
+      region={region}
+      setRegion={setRegion}
+      sort={sort}
+      setSort={setSort}
+      />
+
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
 
       <div className="grid">
-        {countries.map((country) => (
+        {filteredCountries.map((country) => (
           <CountryCard key={country.cca3} country={country} />
         ))}
       </div>
