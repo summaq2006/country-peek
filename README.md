@@ -1,16 +1,41 @@
-# React + Vite
+# 🌍 CountryPeek
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CountryPeek is a React application that allows users to search, explore, and save countries using the RestCountries API.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- 🔍 Search countries by name
+- 🌍 Filter by region
+- 🔃 Sort by name and population
+- 📄 View detailed country information
+- 🌗 Toggle between light and dark themes
+- ❤️ Save and manage favourite countries
+- 💾 Favourites persist using localStorage
+- 📱 Responsive design for mobile and desktop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🌐 Live Demo
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+👉 https://your-live-url.vercel.app
+
+---
+
+## 🛠 Tech Stack
+
+- React
+- Vite
+- React Router
+- Context API
+- useReducer
+- CSS
+
+---
+
+## ▶️ Run Locally
+
+```bash
+npm install
+npm run dev
