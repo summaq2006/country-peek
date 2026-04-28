@@ -68,6 +68,27 @@ body {
   padding: 0;
 }
 
+:root {
+  --bg: white;
+  --text: black;
+  --card-bg: #f5f5f5;
+}
+
+[data-theme="dark"] {
+  --bg: #121212;
+  --text: white;
+  --card-bg: #1e1e1e;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.card {
+  background: var(--card-bg);
+}
+
 h1,
 h2 {
   font-family: var(--heading);
